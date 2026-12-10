@@ -3,6 +3,7 @@ import { Geist_Mono, Montserrat } from "next/font/google"
 import "@/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
 const montserrat = Montserrat({subsets:['latin'],variable:'--font-sans'})
 
@@ -23,7 +24,22 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", montserrat.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SidebarProvider>
+            <Sidebar>
+              <SidebarHeader />
+              <SidebarContent>
+                <SidebarGroup />
+                <SidebarGroup />
+              </SidebarContent>
+              <SidebarFooter />
+            </Sidebar>
+            <main>
+              <SidebarTrigger />
+              {children}
+            </main>
+          </SidebarProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
