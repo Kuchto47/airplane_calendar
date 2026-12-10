@@ -1,6 +1,6 @@
 import { Geist_Mono, Montserrat } from "next/font/google"
 
-import "./globals.css"
+import "@/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
