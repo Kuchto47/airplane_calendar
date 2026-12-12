@@ -34,6 +34,7 @@
     "eslint-config-next": "16.5.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "supabase": "3.6.0",
     "tailwindcss": "^4",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-7": "npm:typescript@7.0.2"
