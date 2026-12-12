@@ -4,6 +4,7 @@ import "@/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Analytics } from "@vercel/analytics/next";
 
 const montserrat = Montserrat({subsets:['latin'],variable:'--font-sans'})
 
@@ -40,6 +41,7 @@ export default function RootLayout({
             </main>
           </SidebarProvider>
         </ThemeProvider>
+        <Analytics/>
       </body>
     </html>
   )
