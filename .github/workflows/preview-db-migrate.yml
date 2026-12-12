@@ -28,4 +28,4 @@ jobs:
           version: latest
 
       - name: Apply migrations to preview DB
-        run: supabase db push --db-url "$SUPABASE_DB_URL" --yes
+        run: supabase db push --remote="$SUPABASE_DB_URL" --yes
