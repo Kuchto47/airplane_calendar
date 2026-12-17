@@ -5,6 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Analytics } from "@vercel/analytics/next";
+import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
+import { NavAuth } from "@/components/nav-auth";
 
 const montserrat = Montserrat({subsets:['latin'],variable:'--font-sans'})
 
@@ -25,22 +27,26 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", montserrat.variable)}
     >
       <body>
-        <ThemeProvider>
-          <SidebarProvider>
-            <Sidebar>
-              <SidebarHeader />
-              <SidebarContent>
-                <SidebarGroup />
-                <SidebarGroup />
-              </SidebarContent>
-              <SidebarFooter />
-            </Sidebar>
-            <main>
-              <SidebarTrigger />
-              {children}
-            </main>
-          </SidebarProvider>
-        </ThemeProvider>
+        <AuthKitProvider>
+          <ThemeProvider>
+            <SidebarProvider>
+              <Sidebar>
+                <SidebarHeader />
+                <SidebarContent>
+                  <SidebarGroup />
+                  <SidebarGroup />
+                </SidebarContent>
+                <SidebarFooter>
+                  <NavAuth />
+                </SidebarFooter>
+              </Sidebar>
+              <main>
+                <SidebarTrigger />
+                {children}
+              </main>
+            </SidebarProvider>
+          </ThemeProvider>
+        </AuthKitProvider>
         <Analytics/>
       </body>
     </html>
