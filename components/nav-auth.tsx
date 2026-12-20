@@ -20,7 +20,7 @@ export function NavAuth() {
 
   return (
     <div className="flex flex-col gap-2 text-sm">
-      <span className="truncate">{user.email}</span>
+      <span className="truncate text-center">{user.firstName} {user.lastName}</span>
       <form action={signOutAction}>
         <Button type="submit" variant="outline" className="w-full">
           Sign out
