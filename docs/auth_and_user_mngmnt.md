@@ -9,7 +9,9 @@ A user can belong to **many** organizations, with a separate role in each. Being
  
 ## Database (server access only, RLS on, no policies)
 - `super_admins (user_id text primary key)`: my WorkOS user ID, added by hand once.
+  - DONE
 - `owner_allowlist (email text primary key, organization_id text)`: lowercase email; the ID stays empty until they create their organization. Add my own email too.
+  - DONE
  
 ## Actions (all server side)
 | Action | Who | WorkOS | My DB |
