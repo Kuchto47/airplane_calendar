@@ -1,0 +1,13 @@
+name: enforce-staging-as-source-for-main
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+jobs:
+  only-from-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "${{ github.head_ref }}" != "staging" ]; then
+            echo "Only staging can be merged into main"; exit 1
+          fi
