@@ -33,6 +33,43 @@ export type Database = {
         }
         Relationships: []
       }
+      pilot_allowlist: {
+        Row: {
+          pilot_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          pilot_id?: string | null
+          user_id: string
+        }
+        Update: {
+          pilot_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pilot_allowlist_pilot_id_fkey"
+            columns: ["pilot_id"]
+            isOneToOne: false
+            referencedRelation: "pilot"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      super_admins: {
+        Row: {
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          user_id: string
+        }
+        Update: {
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
