@@ -14,7 +14,7 @@ export async function NavAuth() {
     )
   }
 
-  const isSuperAdmin = await isUserSuperAdminCached(user.externalId)
+  const isSuperAdmin = await isUserSuperAdminCached(user.id)
 
   return (
     <div className="flex flex-col gap-2 text-sm">
