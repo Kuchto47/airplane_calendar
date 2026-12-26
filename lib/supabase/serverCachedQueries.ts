@@ -10,5 +10,16 @@ const isUserSuperAdmin = async (userId: string): Promise<boolean> => {
     return !!data
 }
 
+const isUserAllowedPilotWithoutOrg = async (userId: string) => {
+    const { data } = await dbClient
+        .from('pilot_allowlist')
+        .select('*')
+        .eq('user_id', userId)
+        .is('pilot_id', null)
+        .maybeSingle();
+    return !!data;
+}
+
 export const isUserSuperAdminCached = cache(isUserSuperAdmin)
 
+export const isUserAllowedPilotWithoutOrgCached = cache(isUserAllowedPilotWithoutOrg)
