@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button"
-import { dbClient } from "@/lib/supabase/serverClient"
+import { getAllPilots } from "@/lib/supabase/queries"
 
 export default async function Page() {
-  const { data, error } = await dbClient.from('pilot').select('*')
+  const { data, error } = await getAllPilots()
 
   if (error) console.error("Unable to read piltos!")
 

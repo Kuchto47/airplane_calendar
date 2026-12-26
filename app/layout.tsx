@@ -7,6 +7,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, Si
 import { Analytics } from "@vercel/analytics/next";
 import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { NavAuth } from "@/components/nav-auth";
+import { SuperAdminButtons } from "@/components/super-admin-buttons";
 
 const montserrat = Montserrat({subsets:['latin'],variable:'--font-sans'})
 
@@ -37,6 +38,7 @@ export default function RootLayout({
                   <SidebarGroup />
                 </SidebarContent>
                 <SidebarFooter>
+                  <SuperAdminButtons />
                   <NavAuth />
                 </SidebarFooter>
               </Sidebar>

@@ -14,11 +14,11 @@ A user can belong to **many** organizations, with a separate role in each. Being
   - DONE
  
 ## Actions (all server side)
-| Action | Who | WorkOS | My DB |
-|---|---|---|---|
-| Invite an owner | super admin | `sendInvitation`, no organization (skip if they have an account) | add email to `owner_allowlist` |
-| Create organization | email in `owner_allowlist` with no organization yet | create organization, add `admin` membership, `switchToOrganization` | save `organization_id` |
-| Invite a user | `admin` of the selected organization | `sendInvitation` with that organization, role `member` | nothing required |
+| Action | Who | WorkOS | My DB | Done |
+|---|---|---|---|---|
+| Invite an owner | super admin | `sendInvitation`, no organization (skip if they have an account) | add email to `owner_allowlist` | No |
+| Create organization | email in `owner_allowlist` with no organization yet | create organization, add `admin` membership, `switchToOrganization` | save `organization_id` | Yes |
+| Invite a user | `admin` of the selected organization | `sendInvitation` with that organization, role `member` | nothing required | No |
  
 The app shows each button only to those allowed, and every action checks again on the server.
  
