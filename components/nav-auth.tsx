@@ -1,6 +1,6 @@
 import { signOutAction } from "@/app/auth/actions"
 import { Button } from "@/components/ui/button"
-import { isUserSuperAdmin } from "@/lib/supabase/queries"
+import { isUserSuperAdminCached } from "@/lib/supabase/serverCachedQueries"
 import { withAuth } from "@workos-inc/authkit-nextjs"
 
 export async function NavAuth() {
@@ -14,7 +14,7 @@ export async function NavAuth() {
     )
   }
 
-  const isSuperAdmin = await isUserSuperAdmin(user.externalId)
+  const isSuperAdmin = await isUserSuperAdminCached(user.externalId)
 
   return (
     <div className="flex flex-col gap-2 text-sm">
