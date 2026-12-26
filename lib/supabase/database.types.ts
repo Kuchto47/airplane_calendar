@@ -23,7 +23,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
-          id?: string
+          id: string
           name: string
         }
         Update: {
